@@ -7,4 +7,9 @@
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
+    <ItemGroup>
+      <None Include="bin\Debug\net8.0\input" />
+      <None Include="bin\Debug\net8.0\input2" />
+    </ItemGroup>
+
 </Project>
