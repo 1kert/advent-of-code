@@ -1,4 +1,6 @@
-﻿namespace AoC;
+﻿using System.Text.RegularExpressions;
+
+namespace AoC;
 
 class Program
 {
@@ -17,10 +19,19 @@ class Program
             for (long i = start; i <= end; i++)
             {
                 string numStr = i.ToString();
-                if (numStr.Length % 2 != 0) continue;
-                if (numStr[..(numStr.Length / 2)].Equals(numStr[(numStr.Length / 2)..]))
+                string subStr = "";
+                bool patternExists = false;
+                for (int j = 0; j < numStr.Length / 2; j++)
                 {
-                    sum += i;
+                    subStr += numStr[j].ToString();
+                    if (!new Regex($"^({subStr}){{2,}}$").IsMatch(numStr)) continue;
+                    patternExists = true;
+                    break;
+                }
+                
+                if (patternExists)
+                {
+                    sum += long.Parse(numStr);
                 }
             }
         }
