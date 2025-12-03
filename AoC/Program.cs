@@ -9,26 +9,22 @@ class Program
 
         for (string? line = Console.ReadLine(); line != null; line = Console.ReadLine())
         {
-            int leftPos = line.Length - 2;
-            int rightPos = line.Length - 1;
-            int leftLargest = line[leftPos] - '0';
-            int rightLargest = line[rightPos] - '0';
-            
-            for (int i = line.Length - 2; i >= 0; i--)
+            int leftWall = -1;
+            for (int digits = 12; digits > 0; digits--)
             {
-                int left = line[i] - '0';
-                if (left < leftLargest) continue;
-                leftLargest = left;
-                leftPos = i;
+                int leftPos = line.Length - digits;
+                long leftLargest = line[leftPos] - '0';
+                
+                for (int i = leftPos; i > leftWall; i--)
+                {
+                    long left = line[i] - '0';
+                    if (left < leftLargest) continue;
+                    leftLargest = left;
+                    leftPos = i;
+                }
+                leftWall = leftPos;
+                sum += leftLargest * (long)Math.Pow(10, digits - 1);
             }
-
-            for (int i = leftPos + 1; i < line.Length; i++)
-            {
-                int right = line[i] - '0';
-                if (right > rightLargest) rightLargest = right;
-            }
-
-            sum += leftLargest * 10 + rightLargest;
         }
 
         Console.WriteLine(sum);
