@@ -4,10 +4,6 @@ class Program
 {
     static int PathsToMax(List<int[]> grid, int xStart, int yStart)
     {
-        // dfs from curr to 9
-        // only +1
-        // count each 9 access
-        HashSet<(int, int)> visited = [];
         Stack<(int, int)> stack = [];
         stack.Push((xStart, yStart));
         int count = 0;
@@ -15,7 +11,6 @@ class Program
         {
             (int, int) current = stack.Pop();
             int currentNum = grid[current.Item2][current.Item1];
-            visited.Add(current);
             if (currentNum == 9) count++;
             
             (int, int) left = (current.Item1 - 1, current.Item2);
@@ -34,7 +29,6 @@ class Program
         {
             if (move.Item1 < 0 || move.Item1 >= grid[0].Length) return false;
             if (move.Item2 < 0 || move.Item2 >= grid.Count) return false;
-            if (visited.Contains(move)) return false;
             int currentNum = grid[current.Item2][current.Item1];
             int moveNum = grid[move.Item2][move.Item1];
             return currentNum + 1 == moveNum;
