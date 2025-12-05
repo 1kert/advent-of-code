@@ -1,4 +1,6 @@
-﻿namespace AoC;
+﻿using System.Xml.Xsl;
+
+namespace AoC;
 
 class Program
 {
@@ -6,7 +8,8 @@ class Program
     {
         Console.SetIn(new StreamReader("inputR"));
         List<(long, long)> ranges = [];
-        
+
+        long count = 0;
         for (string? line = Console.ReadLine(); line is not null; line = Console.ReadLine())
         {
             if (line == "") break;
@@ -15,18 +18,33 @@ class Program
             long right = long.Parse(split[1]);
             ranges.Add((left, right));
         }
-
-        int count = 0;
-        for (string? line = Console.ReadLine(); line is not null; line = Console.ReadLine())
+        
+        ranges.Sort((a, b) => a.Item1.CompareTo(b.Item1) );
+        for (int i = 0; i < ranges.Count; i++)
         {
-            long num = long.Parse(line);
-            foreach (var range in ranges)
+            (long, long) current = ranges[i];
+            if (i == ranges.Count - 1)
             {
-                if (num >= range.Item1 && num <= range.Item2)
+                count += current.Item2 - current.Item1 + 1;
+                break;
+            }
+            while (i != ranges.Count - 1)
+            {
+                // handle last
+                (long, long) next = ranges[i + 1];
+                if (next.Item1 >= current.Item1 && next.Item1 <= current.Item2)
                 {
-                    count++;
-                    break;
+                    i++;
+                    next.Item1 = current.Item1;
+                    next.Item2 = Math.Max(current.Item2, next.Item2);
+                    current = next;
+                    if (i == ranges.Count - 1)
+                        count += current.Item2 - current.Item1 + 1;
+                    continue;
                 }
+                
+                count += current.Item2 - current.Item1 + 1;
+                break;
             }
         }
 
