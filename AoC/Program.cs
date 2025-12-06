@@ -2,36 +2,52 @@
 
 class Program
 {
+    static int DistanceToNextSymbol(string line, int pos)
+    {
+        int distance = 0;
+        for (int i = pos + 1; i <= line.Length; i++)
+        {
+            if (i == line.Length)
+            {
+                distance++;
+                break;
+            }
+            if (line[i] != ' ') break;
+            distance++;
+        }
+        return distance;
+    }
+    
     static void Main(string[] args)
     {
         Console.SetIn(new StreamReader("inputR"));
-        
-        List<long[]> nums = [];
-        string[] symbols = [];
+        List<string> lines = [];
         
         for (string? line = Console.ReadLine(); line != null; line = Console.ReadLine())
-        {
-            string[] split = line.Split(" ", StringSplitOptions.RemoveEmptyEntries);
-            if (!long.TryParse(split[0], out long _))
-            {
-                symbols = split;
-                break;
-            }
-            
-            nums.Add(split.Select(long.Parse).ToArray());
-        }
+            lines.Add(line);
 
+        int pos = 0;
         long sum = 0;
-        for (int col = 0; col < nums[0].Length; col++)
+        while (pos < lines[0].Length)
         {
-            bool isAdd = symbols[col] == "+";
+            int distance = DistanceToNextSymbol(lines[^1], pos) - 1 + pos;
+            bool isAdd = lines[^1][pos] == '+';
             long ans = isAdd ? 0 : 1;
-            for (int row = 0; row < nums.Count; row++)
+            
+            for (; pos <= distance; pos++)
             {
-                if (isAdd) ans += nums[row][col];
-                else ans *= nums[row][col];
-            }
+                long num = 0;
+                for (int y = 0; y < lines.Count - 1; y++)
+                {
+                    char c = lines[y][pos];
+                    if (c == ' ') continue;
+                    num = num * 10 + lines[y][pos] - '0';
+                }
 
+                if (isAdd) ans += num;
+                else ans *= num;
+            }
+            pos++;
             sum += ans;
         }
 
