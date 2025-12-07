@@ -10,24 +10,23 @@ class Program
         for (string? line = Console.ReadLine(); line != null; line = Console.ReadLine())
             lines.Add(line);
 
-        int count = 0;
-        HashSet<(int, int)> visited = [];
-        BeamDown(lines[0].IndexOf('S'), 0);
-        Console.WriteLine(count);
+        Dictionary<(int, int), long> beams = [];
+        Console.WriteLine(BeamDown(lines[0].IndexOf('S'), 0));
         return;
-
-        void BeamDown(int x, int y)
+        
+        long BeamDown(int x, int y)
         {
-            while (y < lines.Count - 1)
+            while (y++ < lines.Count - 1)
             {
-                y++;
                 if (lines[y][x] != '^') continue;
-                if (!visited.Add((x, y))) break;
-                count++;
-                BeamDown(x - 1, y);
-                BeamDown(x + 1, y);
-                return;
+                if (beams.TryGetValue((x, y), out var beam)) return beam;
+                long left = BeamDown(x - 1, y);
+                long right = BeamDown(x + 1, y);
+                beams[(x, y)] = left + right;
+                return left + right;
             }
+
+            return 1;
         }
     }
 }
