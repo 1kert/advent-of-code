@@ -27,7 +27,7 @@ class Program
         var components = Enumerable.Range(0, nodes.Count)
             .Select(x => new HashSet<int>{ x }).ToList();
         
-        foreach ((int node1, int node2, double _) in edges.Take(1000))
+        foreach ((int node1, int node2, double _) in edges)
         {
             int hashSet1 = -1;
             int hashSet2 = -1;
@@ -41,9 +41,9 @@ class Program
             foreach(var node in components[hashSet1])
                 components[hashSet2].Add(node);
             components.RemoveAt(hashSet1);
+            if (components.Count != 1) continue;
+            Console.WriteLine(nodes[node1][0] * nodes[node2][0]);
+            break;
         }
-
-        components.Sort((a, b) => b.Count.CompareTo(a.Count));
-        Console.WriteLine(components.Take(3).Select(x => x.Count).Aggregate((x, y) => x * y));
     }
 }
