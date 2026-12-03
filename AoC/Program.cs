@@ -15,7 +15,7 @@ class Program
         }
 
         long sum = 1;
-        foreach (var pair in dict.OrderByDescending(x => x.Value).Take(3))
+        foreach (var pair in dict.OrderBy(x => x.Value).Take(3))
         {
             Console.WriteLine($"key: {pair.Key}, value: {pair.Value}");
             sum *= pair.Key;
